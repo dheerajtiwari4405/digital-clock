@@ -1,0 +1,337 @@
+/* ═══════════════════════════════════════ */
+/* GLOBAL STYLES & RESET */
+/* ═══════════════════════════════════════ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #2e2e45;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ═══════════════════════════════════════ */
+/* DIGITAL CLOCK MAIN CONTAINER */
+/* ═══════════════════════════════════════ */
+
+.digital-clock {
+    position: relative;
+    background: #0f1115;
+    width: 80%;
+    height: 90vh;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #080000;
+    font-weight: bold;
+    letter-spacing: 4px;
+    overflow: visible;
+    border: 3px solid;
+    /* border-image: linear-gradient(45deg, #ff4500, #ff0080, #00d4ff, #00ff88, #ff4500) 1; */
+    box-shadow: 
+        0 0 30px rgba(255, 69, 0, 0.8),
+        0 0 60px rgba(255, 0, 128, 0.6),
+        0 0 90px rgba(0, 212, 255, 0.5),
+        0 0 120px rgba(0, 255, 136, 0.4),
+        inset 0 0 30px rgba(255, 69, 0, 0.1);
+}
+
+/* Rainbow glow effect behind box */
+.digital-clock::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    right: -20px;
+    bottom: -20px;
+    background: linear-gradient(45deg, #ff4500, #ff0080, #00d4ff, #00ff88, #ff4500, #ff0080, #00d4ff, #ff4500);
+    background-size: 300% 300%;
+    border-radius: 20px;
+    filter: blur(30px);
+    opacity: 0.9;
+    z-index: -2;
+    animation: moveGlow 3s linear infinite;
+}
+
+/* ═══════════════════════════════════════ */
+/* TIME DISPLAY LAYOUT */
+/* ═══════════════════════════════════════ */
+
+/* Clock content wrapper */
+.clock-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    position: relative;
+    z-index: 1;
+}
+
+.time {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.left-side {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.right-side {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ═══════════════════════════════════════ */
+/* TIME ELEMENTS STYLING */
+/* ═══════════════════════════════════════ */
+
+#hours {
+    font-size: 15em;
+    padding: 0 15px;
+    background: -webkit-linear-gradient(90deg, #00d4ff, #00ff88);
+    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text;
+    /* text-shadow: 0 0 30px rgba(0, 212, 255, 0.8), 0 0 60px rgba(0, 255, 136, 0.6);
+    filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.6)); */
+}
+
+#dots {
+    font-size: 8em;
+    color: #00ffff;
+    transform: translate(-3px);
+    text-shadow: 0 0 30px rgba(0, 255, 255, 1), 0 0 60px rgba(0, 255, 255, 0.8);
+    filter: drop-shadow(0 0 15px rgba(0, 255, 255, 0.8));
+    animation: blink 1s ease-in-out infinite;
+}
+
+#minutes {
+    font-size: 10em;
+    margin-left: 5px;
+    background: -webkit-linear-gradient(90deg, #ff007f, #00ffff);
+    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text;
+    /* text-shadow: 0 0 30px rgba(255, 0, 127, 0.8), 0 0 60px rgba(0, 255, 255, 0.6);
+    filter: drop-shadow(0 0 20px rgba(255, 0, 127, 0.6));
+    transform: translate(0); */
+}
+
+#dots2 {
+    font-size: 8em;
+    color: #ffaa00;
+    transform: translate(0);
+    text-shadow: 0 0 30px rgba(255, 170, 0, 1), 0 0 60px rgba(255, 170, 0, 0.8);
+    filter: drop-shadow(0 0 15px rgba(255, 170, 0, 0.8));
+    animation: blink 1s ease-in-out infinite;
+    margin: 0 5px;
+}
+
+#seconds {
+    font-size: 10em;
+    margin-left: 5px;
+    background: -webkit-linear-gradient(90deg, #ff4500, #ffaa00);
+    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text;
+    /* text-shadow: 0 0 30px rgba(255, 69, 0, 0.8), 0 0 60px rgba(255, 170, 0, 0.6);
+    filter: drop-shadow(0 0 20px rgba(255, 69, 0, 0.6)); */
+}
+
+/* Time Layout Components */
+.right-top {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.right-down {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 15px;
+}
+
+#periods {
+    font-size: 2.5em;
+    background: -webkit-linear-gradient(90deg, #ff0080, #ffaa00);
+    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text;
+    text-shadow: 0 0 25px rgba(255, 0, 128, 0.8), 0 0 50px rgba(255, 170, 0, 0.6);
+    filter: drop-shadow(0 0 15px rgba(255, 0, 128, 0.6));
+}
+
+/* ═══════════════════════════════════════ */
+/* DATE DISPLAY SECTION */
+/* ═══════════════════════════════════════ */
+
+.date-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3em;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+#date-day {
+    background: -webkit-linear-gradient(90deg, #00ff88, #00d4ff);
+    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text;
+}
+
+.date-separator {
+    color: #ffaa00;
+    margin: 0 10px;
+    font-weight: bold;
+}
+
+#date-month {
+    background: -webkit-linear-gradient(90deg, #ff007f, #ff4500);
+    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text;
+}
+
+#date-year {
+    background: -webkit-linear-gradient(90deg, #00ffff, #00ff88);
+    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text;
+}
+
+/* Day and Month Name Section */
+.day-month-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.8em;
+    letter-spacing: 2px;
+    gap: 15px;
+}
+
+#day-name {
+    background: -webkit-linear-gradient(90deg, #ff0080, #ffaa00);
+    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text;
+}
+
+.divider {
+    color: #00ffff;
+    font-weight: bold;
+}
+
+#month-name {
+    background: -webkit-linear-gradient(90deg, #00d4ff, #00ff88);
+    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text;
+}
+
+/* ═══════════════════════════════════════ */
+/* ANIMATIONS */
+/* ═══════════════════════════════════════ */
+
+@keyframes moveGlow {
+    0% { background-position: 0% 0%; }
+    50% { background-position: 100% 100%; }
+    100% { background-position: 0% 0%; }
+}
+
+@keyframes blink {
+    0%, 49%, 100% { opacity: 1; }
+    50%, 99% { opacity: 0.5; }
+}
+
+/* ═══════════════════════════════════════ */
+/* RESPONSIVE DESIGN - TABLET */
+/* ═══════════════════════════════════════ */
+
+@media (max-width: 768px) {
+    .digital-clock {
+        width: 95%;
+        height: 80vh;
+        padding: 20px;
+    }
+
+    #hours {
+        font-size: 8em;
+        padding: 0 8px;
+    }
+
+    #dots, #dots2 {
+        font-size: 4em;
+    }
+
+    #minutes {
+        font-size: 6em;
+        margin-left: 5px;
+    }
+
+    #seconds {
+        font-size: 6em;
+        margin-left: 5px;
+    }
+
+    #periods {
+        font-size: 1.2em;
+    }
+
+    .date-section {
+        font-size: 2em;
+    }
+
+    .day-month-section {
+        font-size: 1.2em;
+    }
+}
+
+/* ═══════════════════════════════════════ */
+/* RESPONSIVE DESIGN - MOBILE */
+/* ═══════════════════════════════════════ */
+
+@media (max-width: 480px) {
+    .digital-clock {
+        width: 98%;
+        height: 70vh;
+    }
+
+    #hours {
+        font-size: 5em;
+        padding: 0 5px;
+    }
+
+    #dots, #dots2 {
+        font-size: 2.5em;
+    }
+
+    #minutes {
+        font-size: 4em;
+        margin-left: 3px;
+    }
+
+    #seconds {
+        font-size: 4em;
+        margin-left: 3px;
+    }
+
+    #periods {
+        font-size: 0.8em;
+    }
+
+    .date-section {
+        font-size: 1.3em;
+    }
+
+    .day-month-section {
+        font-size: 0.9em;
+    }
+}

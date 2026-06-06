@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Current clock &#128368;</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="digital-clock">
+        <div class="clock-container">
+            <!-- Time Display -->
+            <div class="time">
+                <div class="left-side">
+                    <span id="hours">00</span>
+                </div>
+                <div class="right-side">
+                    <div class="right-top">
+                        <span id="dots">:</span>
+                        <span id="minutes">00</span>
+                        <span id="dots2">:</span>
+                        <span id="seconds">00</span>
+                    </div>
+                    <div class="right-down">
+                        <span id="periods">PM</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Date Display -->
+            <div class="date-section">
+                <span id="date-day">00</span>
+                <span class="date-separator">/</span>
+                <span id="date-month">00</span>
+                <span class="date-separator">/</span>
+                <span id="date-year">0000</span>
+            </div>
+
+            <!-- Day and Month Name -->
+            <div class="day-month-section">
+                <span id="day-name">Monday</span>
+                <span class="divider">•</span>
+                <span id="month-name">January</span>
+            </div>
+        </div>
+    </div>
+</body>
+<script src="script.js"></script>
+</html>
